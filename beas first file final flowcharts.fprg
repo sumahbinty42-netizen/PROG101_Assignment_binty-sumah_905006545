@@ -1,0 +1,114 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="beas first file"/>
+        <attribute name="authors" value="Hp"/>
+        <attribute name="about" value=""/>
+        <attribute name="saved" value="2026-11-27 03:36:13 AM"/>
+        <attribute name="created" value="SHA7REVTS1RPUC1NMUY4STI1OzIwMjYtMTEtMjc7MTI6NDc6MTggQU07MjQ2OA=="/>
+        <attribute name="edited" value="SHA7REVTS1RPUC1NMUY4STI1OzIwMjYtMTEtMjc7MDM6MzY6MTMgQU07MzsyNTcx"/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="PatientName" type="String" array="False" size=""/>
+            <declare name="PatientID" type="String" array="False" size=""/>
+            <declare name="Choice" type="Integer" array="False" size=""/>
+            <declare name="Age" type="Integer" array="False" size=""/>
+            <declare name="Phone" type="String" array="False" size=""/>
+            <declare name="SearchID" type="String" array="False" size=""/>
+            <declare name="AppointmentDate" type="String" array="False" size=""/>
+            <declare name="AppointmentTime" type="String" array="False" size=""/>
+            <declare name="PatientRegistered" type="Boolean" array="False" size=""/>
+            <declare name="AppointmentBooked" type="Boolean" array="False" size=""/>
+            <assign variable="PatientRegistered" expression="False"/>
+            <assign variable="AppointmentBooked" expression="False"/>
+            <assign variable="Choice" expression="0"/>
+            <while expression="Choice != 5">
+                <output expression="&quot;Healthcare Management System&quot;" newline="True"/>
+                <output expression="&quot;1. Register Patient&quot;" newline="True"/>
+                <output expression="&quot;2. Search Patient&quot;" newline="True"/>
+                <output expression="&quot;3. Book Appointment&quot;" newline="True"/>
+                <output expression="&quot;4. View Patient Record&quot;" newline="True"/>
+                <output expression="&quot;5. Exit&quot;" newline="True"/>
+                <input variable="choice"/>
+                <if expression="Choice = 1">
+                    <then>
+                        <output expression="&quot;Enter Patient Name:&quot;" newline="True"/>
+                        <input variable="PatientName"/>
+                        <output expression="&quot;Enter Patient Age&quot;" newline="True"/>
+                        <input variable="Age"/>
+                        <output expression="&quot;Enter Patient Phone Number:&quot;" newline="True"/>
+                        <input variable="Phone"/>
+                        <output expression="&quot;Enter Patient ID:&quot;" newline="True"/>
+                        <input variable="PatientID"/>
+                        <assign variable="PatientRegistered" expression="True"/>
+                        <output expression="&quot;Patient Registered Sucessfully!&quot;" newline="True"/>
+                    </then>
+                    <else>
+                        <if expression="Choice = 2">
+                            <then>
+                                <output expression="&quot;Enter Patient ID to SEARCH:&quot;" newline="True"/>
+                                <input variable="SearchID"/>
+                                <if expression="PatientRegistered = True And SearchID = PatientID">
+                                    <then>
+                                        <output expression="&quot;Patient Found!&quot;" newline="True"/>
+                                        <output expression="&quot;Patient Name: &quot; &amp; PatientName" newline="True"/>
+                                        <output expression="&quot;Patient Age: &quot; &amp; Age" newline="True"/>
+                                        <output expression="&quot;Patient Phone: &quot; &amp; Phone" newline="True"/>
+                                        <output expression="&quot;Patient ID:&quot; &amp; PatientID" newline="True"/>
+                                    </then>
+                                    <else>
+                                        <output expression="&quot;Patient Not Found!&quot;" newline="True"/>
+                                    </else>
+                                </if>
+                            </then>
+                            <else>
+                                <if expression="Choice = 3">
+                                    <then>
+                                        <output expression="&quot;Enter Patient ID:&quot;" newline="True"/>
+                                        <input variable="SearchID"/>
+                                        <if expression="PatientRegistered = True And SearchID = PatientID">
+                                            <then>
+                                                <output expression="&quot;Enter Appointment Date:&quot;" newline="True"/>
+                                                <input variable="AppointmentDate"/>
+                                                <output expression="&quot;Enter Appointment Time:&quot;" newline="True"/>
+                                                <input variable="AppointmentTime"/>
+                                                <assign variable="AppointmentBooked" expression="True"/>
+                                                <output expression="&quot;Appointment Booked Sucessfully!&quot;" newline="True"/>
+                                            </then>
+                                            <else>
+                                                <output expression="&quot;Patient NOT Registered. Please Registered first!&quot;" newline="True"/>
+                                            </else>
+                                        </if>
+                                    </then>
+                                    <else>
+                                        <if expression="Choice = 4">
+                                            <then>
+                                                <if expression="PatientRegistered = True">
+                                                    <then>
+                                                        <output expression="&quot;Patient Name: &quot; &amp; PatientName" newline="True"/>
+                                                        <output expression="&quot;Patient Age: &quot; &amp; Age" newline="True"/>
+                                                        <output expression="&quot;Patient Phone: &quot; &amp; Phone" newline="True"/>
+                                                        <output expression="&quot;Patient ID : &quot; &amp; PatientID" newline="True"/>
+                                                    </then>
+                                                    <else>
+                                                        <output expression="&quot;No Patient Records Available!&quot;" newline="True"/>
+                                                    </else>
+                                                </if>
+                                            </then>
+                                            <else>
+                                                <output expression="&quot;Invalid Choice! Please Try Again.&quot;" newline="True"/>
+                                            </else>
+                                        </if>
+                                    </else>
+                                </if>
+                            </else>
+                        </if>
+                    </else>
+                </if>
+            </while>
+            <output expression="&quot;Thank You For Using the Healthcare Management System!&quot;" newline="True"/>
+        </body>
+    </function>
+</flowgorithm>
