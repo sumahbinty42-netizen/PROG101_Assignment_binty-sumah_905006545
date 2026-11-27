@@ -1,50 +1,80 @@
-PSEUDOCODE: STUDENT ATTENDANCE MONITORING SYSTEM
+Function Main
+    Declare String PatientName
+    Declare String PatientID
+    Declare Integer Choice
+    Declare Integer Age
+    Declare String Phone
+    Declare String SearchID
+    Declare String AppointmentDate
+    Declare String AppointmentTime
+    Declare Boolean PatientRegistered
+    Declare Boolean AppointmentBooked
 
-BEGIN
-    DISPLAY "Student Attendance Monitoring System"
-
-    REPEAT
-        INPUT numberOfStudents
-        IF numberOfStudents <= 0 THEN
-            DISPLAY "Please enter a valid number greater than zero."
-        ENDIF
-    UNTIL numberOfStudents > 0
-
-    presentCount = 0
-    absentCount = 0
-    studentNumber = 1
-
-    WHILE studentNumber <= numberOfStudents DO
-        DISPLAY "Enter student ID:"
-        INPUT studentID
-
-        DISPLAY "Enter student name:"
-        INPUT studentName
-
-        REPEAT
-            DISPLAY "Enter attendance status (P = Present, A = Absent):"
-            INPUT status
-            status = UPPERCASE(status)
-
-            IF status <> "P" AND status <> "A" THEN
-                DISPLAY "Invalid status. Enter P or A."
-            ENDIF
-        UNTIL status = "P" OR status = "A"
-
-        IF status = "P" THEN
-            presentCount = presentCount + 1
-        ELSE
-            absentCount = absentCount + 1
-        ENDIF
-
-        STORE studentID, studentName, status for the current session
-        studentNumber = studentNumber + 1
-    ENDWHILE
-
-    DISPLAY "DAILY ATTENDANCE SUMMARY"
-    DISPLAY "Total students: ", numberOfStudents
-    DISPLAY "Present: ", presentCount
-    DISPLAY "Absent: ", absentCount
-    DISPLAY all student records for this session
-
-END
+    Assign PatientRegistered = False
+    Assign AppointmentBooked = False
+    Assign Choice = 0
+    While Choice != 5
+        Output "Healthcare Management System"
+        Output "1. Register Patient"
+        Output "2. Search Patient"
+        Output "3. Book Appointment"
+        Output "4. View Patient Record"
+        Output "5. Exit"
+        Input choice
+        If Choice = 1
+            Output "Enter Patient Name:"
+            Input PatientName
+            Output "Enter Patient Age"
+            Input Age
+            Output "Enter Patient Phone Number:"
+            Input Phone
+            Output "Enter Patient ID:"
+            Input PatientID
+            Assign PatientRegistered = True
+            Output "Patient Registered Sucessfully!"
+        Else
+            If Choice = 2
+                Output "Enter Patient ID to SEARCH:"
+                Input SearchID
+                If PatientRegistered = True And SearchID = PatientID
+                    Output "Patient Found!"
+                    Output "Patient Name: " & PatientName
+                    Output "Patient Age: " & Age
+                    Output "Patient Phone: " & Phone
+                    Output "Patient ID:" & PatientID
+                Else
+                    Output "Patient Not Found!"
+                End
+            Else
+                If Choice = 3
+                    Output "Enter Patient ID:"
+                    Input SearchID
+                    If PatientRegistered = True And SearchID = PatientID
+                        Output "Enter Appointment Date:"
+                        Input AppointmentDate
+                        Output "Enter Appointment Time:"
+                        Input AppointmentTime
+                        Assign AppointmentBooked = True
+                        Output "Appointment Booked Sucessfully!"
+                    Else
+                        Output "Patient NOT Registered. Please Registered first!"
+                    End
+                Else
+                    If Choice = 4
+                        If PatientRegistered = True
+                            Output "Patient Name: " & PatientName
+                            Output "Patient Age: " & Age
+                            Output "Patient Phone: " & Phone
+                            Output "Patient ID : " & PatientID
+                        Else
+                            Output "No Patient Records Available!"
+                        End
+                    Else
+                        Output "Invalid Choice! Please Try Again."
+                    End
+                End
+            End
+        End
+    End
+    Output "Thank You For Using the Healthcare Management System!"
+End
